@@ -1,0 +1,67 @@
+
+
+/* classes para usar o padding no eixo Y */
+
+.py-base{
+    padding-block: var(--py-base);
+}
+
+.py-lg{
+    padding-block: var(--px-lg);
+
+}
+
+.py-xl{
+    padding-block: var(--py-xl);
+
+}
+
+/* classe para usar o padding no eixo X */
+
+.px-lg{
+
+    padding-inline: var(--px-lg);
+}
+
+
+
+.container {
+
+    --max-width: 375px;
+     width: min(var(--max-width), 100% - var(--px-lg) * 2);
+     border: 1px solid violet;
+     margin-inline: auto;
+
+}
+
+
+.desktop-only{
+
+    display: none;
+}
+
+.even-columns{
+
+    display: grid;
+    gap: 1rem;
+}
+
+
+@media( width >= 80em){
+    .container{
+        --max-width: 80rem;
+    }
+
+    .desktop-only{
+        display: initial;
+    }
+
+    .even-columns{
+        
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+
+    }
+}
+
+
