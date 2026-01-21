@@ -1,0 +1,125 @@
+.btn{
+
+/* 
+  Botão base usando variáveis CSS para cores.
+  --btn-bg-color controla o fundo e --btn-color o texto/ícones.
+  Isso permite alterar o visual do botão (hover, tema, estado)
+  apenas redefinindo variáveis, sem repetir propriedades.
+*/
+    --btn-bg-color:var(--text-color-primary);
+    --btn-color:var(--bg-color);
+
+/* Remove estilos padrões do botão */
+
+    border: 0;
+    background: transparent;
+
+ /* Centraliza o conteúdo interno (texto/ícone) */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+
+/* Estilo visual */
+
+    border-radius: .5rem;
+    font: var(--fw-md) var(--fs-base)/1.5rem var(--ff-sans);
+
+/* Indica interatividade */
+
+    cursor: pointer;
+
+/* Aplica as cores definidas pelas variáveis */
+
+    background: var(--btn-bg-color);
+    color: var(--btn-color);
+
+}
+
+
+/* 
+  Variações de tamanho do botão.
+  Cada classe altera apenas padding e font-size,
+  reaproveitando toda a estrutura e estilos do .btn base.
+
+*/
+
+.btn-sm{
+    padding: .5rem 1rem;
+    font-size: var(--fs-sm);
+}
+
+.btn-md{
+    padding: .75rem 1.5rem;
+    font-size: var(--fs-base);
+
+}
+
+.btn-lg{
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+
+}
+
+/* 
+No estado:hover do botão, redefino variáveis CSS em vez de estilos diretos.
+Isso permite trocar o fundo para um gradiente e ajustar as cores internas
+de forma centralizada, reaproveitável e fácil de animar com transition.
+  
+*/
+
+.btn:hover{
+
+    --btn-bg-color: linear-gradient(
+    90deg,
+    var(--brand-color-secondary) 0%,
+    var(--brand-color-primary) 100%
+    );
+
+    --bg-color: var(--surface-color);
+}
+
+
+/* 
+  Botão com texto vindo do atributo aria-label.
+  Usado geralmente para criar efeito de texto com gradiente
+  sem alterar o conteúdo HTML original.
+*/
+
+.btn[aria-label]{
+
+    position: relative;
+
+    &::before{
+        
+     /* Camada de fundo interna do botão */
+        content: "";
+        position: absolute;
+
+    /* Cor sólida por baixo do texto */
+        background-color: var(--bg-color);
+
+    /* Mantém o mesmo raio do botão */
+        border-radius: inherit;
+
+    /* Cria uma "margem interna" sem padding real */
+        inset: 1.5px;
+    }
+
+    &::after{
+
+    /* pega o conteudo do atributo aria-label */
+        content: attr(aria-label);
+
+    /* Aplica gradiente no texto */
+        background: var(--btn-bg-color);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+
+    /* Garante que o texto fique acima do ::before */
+        position: relative;
+        z-index: 1;
+    }
+}

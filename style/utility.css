@@ -24,6 +24,8 @@
 }
 
 
+/* container responsivo, centralizado, que nunca passa de 375px,
+mas se adapta a telas menores mantendo espaçamento nas laterais. */
 
 .container {
 
@@ -34,11 +36,27 @@
 
 }
 
+.flex{
+    display: flex;
+}
+
+.gap-1{
+    gap: 1rem;
+}
+
+.grid{
+    
+    display: grid;
+}
 
 .desktop-only{
 
     display: none;
 }
+
+/* cria um container Grid com espaçamento interno entre os itens.
+ Ele serve como base para layouts de colunas iguais,
+  especialmente em layouts responsivos. */
 
 .even-columns{
 
