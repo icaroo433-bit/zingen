@@ -6,14 +6,14 @@ a.social{
     display: block;
 
      -webkit-background-clip:initial;
-        background-clip: initial;
+    background-clip: initial;
 
 &[aria-label="tiktok"]{
 
     --bg-img: url(..//assets/icons/tiktok.svg);
 
     &:hover{
-        --bg-img: url(..//assets/icons/tiktok-hover.svg);
+    --bg-img: url(..//assets/icons/tiktok-hover.svg);
     }
 }
 

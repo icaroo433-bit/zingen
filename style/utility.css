@@ -31,7 +31,7 @@ mas se adapta a telas menores mantendo espaçamento nas laterais. */
 
     --max-width: 375px;
      width: min(var(--max-width), 100% - var(--px-lg) * 2);
-     border: 1px solid violet;
+     /* border: 1px solid violet; */
      margin-inline: auto;
 
 }
@@ -44,6 +44,10 @@ mas se adapta a telas menores mantendo espaçamento nas laterais. */
     gap: 1rem;
 }
 
+.gap-1\.5{
+    gap: 1.5rem;
+}
+
 .grid{
     
     display: grid;
@@ -52,6 +56,10 @@ mas se adapta a telas menores mantendo espaçamento nas laterais. */
 .desktop-only{
 
     display: none;
+}
+
+.item-center{
+    align-items: center;
 }
 
 /* cria um container Grid com espaçamento interno entre os itens.
