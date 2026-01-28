@@ -1,5 +1,5 @@
 *,
-*::before
+*::before,
 *::after {
 
     box-sizing: border-box;
@@ -34,7 +34,7 @@
     --fw-md: 500;
     --fw-bold: 800;
 
-    --fs-sm: 0.875;
+    --fs-sm: 0.875rem;
     --fs-base: 1rem;
     --fs-lg: 1.25rem;
     --fs-xl: 1.5rem;
@@ -109,7 +109,8 @@ a:hover {
         color: transparent;
 }
 
-ul [role="list"] {
+ul[role="list"] {
+
     list-style: none;
 }
 

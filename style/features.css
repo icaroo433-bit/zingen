@@ -23,7 +23,7 @@
 
     
 
-    & .card:nth-child(1){
+    & .card:nth-child(1) {
 
         grid-column: 1/2;
     }
